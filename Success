@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault Unlocked</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    background: radial-gradient(ellipse at bottom, #000011 0%, #000000 100%);
+    color: #00ffea;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  h1, h2 {
+    text-align: center;
+    margin: 10px;
+  }
+
+  #apod {
+    margin-top: 20px;
+    border: 2px solid #00ffea;
+    padding: 10px;
+    max-width: 90%;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.7);
+  }
+
+  #apod img {
+    max-width: 100%;
+    border-radius: 5px;
+  }
+
+  .vault-effect {
+    text-shadow: 0 0 5px #00ffea, 0 0 10px #00ffea, 0 0 20px #00ffea;
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { text-shadow: 0 0 5px #00ffea, 0 0 10px #00ffea, 0 0 20px #00ffea; }
+    100% { text-shadow: 0 0 15px #00ffea, 0 0 30px #00ffea, 0 0 60px #00ffea; }
+  }
+</style>
+</head>
+<body>
+<h1 class="vault-effect">🔓 Vault Unlocked 🔓</h1>
+<h2>Congratulations, Keeper of the Stars!</h2>
+<p>Thank you for running our D&D campaigns. Your worlds will not be forgotten.</p>
+
+<div id="apod">
+  <h3>Today's Cosmic Inspiration</h3>
+  <p id="apod-title">Loading...</p>
+  <img id="apod-img" src="" alt="Astronomy Picture of the Day">
+  <p id="apod-desc"></p>
+</div>
+
+<script>
+// NASA APOD API (demo key)
+const apiKey = 'DEMO_KEY'; // Replace with your own for higher usage limits
+const apodUrl = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+
+fetch(apodUrl)
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById('apod-title').innerText = data.title;
+    document.getElementById('apod-img').src = data.url;
+    document.getElementById('apod-desc').innerText = data.explanation;
+  })
+  .catch(err => {
+    document.getElementById('apod-title').innerText = "Failed to load NASA APOD";
+    document.getElementById('apod-desc').innerText = "Try refreshing the page.";
+  });
+</script>
+</body>
+</html>
